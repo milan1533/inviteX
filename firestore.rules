@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, create, update: if true;
+    }
+
+    match /usernames/{username} {
+      allow read, create: if true;
+    }
+
+    match /inviteCodes/{code} {
+      allow read, create: if true;
+    }
+
+    match /friendRequests/{requestId} {
+      allow read, create, update: if true;
+    }
+
+    match /friendships/{friendshipId} {
+      allow read, create, update: if true;
+    }
+
+    match /chats/{chatId} {
+      allow read, create, update: if true;
+
+      match /messages/{messageId} {
+        allow read, create, update, delete: if true;
+      }
+
+      match /typing/{userId} {
+        allow read, write: if true;
+      }
+    }
+  }
+}

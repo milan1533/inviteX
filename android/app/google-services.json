@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "35005217963",
+    "project_id": "invitex-2cb1e",
+    "storage_bucket": "invitex-2cb1e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:35005217963:android:60c7594992e98b0c744bee",
+        "android_client_info": {
+          "package_name": "com.example.invitex"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgvZ1GMBa7cg3FdcK2Zx0ydEtOUJXlSPU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

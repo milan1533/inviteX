@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /profile_photos/{userId}.jpg {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /chat_images/{chatId}/{messageId}.jpg {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    match /voice_messages/{chatId}/{messageId}.m4a {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+  }
+}
